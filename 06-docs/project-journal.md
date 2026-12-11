@@ -125,3 +125,30 @@ The original engineering challenge screenshots must remain local and must never 
 - `fix/*`: defect corrections.
 
 All future implementation work is to use a feature branch, pull request, automated checks and human approval before merge.
+
+## 2026-12-11: Initial GitHub HTTPS Push
+
+### Operations completed
+
+- Configured GitHub CLI for Git authentication.
+- Set `origin` to `https://github.com/rathore-design/guessing-game-pipeline-demo.git`.
+- Pushed `main` successfully to GitHub.
+- Set the local `main` branch to track `origin/main`.
+- Verified the public remote repository is non-empty and uses `main` as its default branch.
+
+### Commit verification
+
+- Local commit: `5fcc5e926a02df718a39e8be96658cdd688050d7`
+- Remote `main` commit: `5fcc5e926a02df718a39e8be96658cdd688050d7`
+- Local and remote `main` are synchronized.
+
+### Screenshot verification
+
+- Original challenge screenshots are absent from the local commit, remote `main` tree and Git history inspected locally.
+- `00-requirements/original-brief/` remains excluded by `.gitignore`.
+
+### Boundary
+
+- No application code or tests were added.
+- No repository branch protection or pipeline was created.
+- Milestone 4 has not begun.
