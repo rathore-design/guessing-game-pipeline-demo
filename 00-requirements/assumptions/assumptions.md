@@ -1,20 +1,27 @@
-# Project assumptions and open decisions
+# Approved implementation assumptions
 
-These are **not original challenge requirements**. Confirm them before implementation.
+These decisions are **not original challenge requirements**. They were approved
+for implementation; current state and remaining evidence gaps are noted below.
 
-| ID | Proposed decision | Status |
+| ID | Decision | Status |
 | --- | --- | --- |
-| AS-01 | Use Python for the game and pytest for tests. | Proposed |
-| AS-02 | Use Flask only if a web interface materially improves the demo; a CLI game may be simpler. | Open |
-| AS-03 | Choose a secret-number range and maximum attempts so the game can end in a loss. | Open |
-| AS-04 | Use GitHub Actions required checks plus repository branch protection/rulesets. | Proposed |
-| AS-05 | Keep agent prompts, outputs and PR/check screenshots as evidence. | Proposed |
-| AS-06 | Separate a deliberately failing test demonstration from the final passing release. | Proposed |
+| AS-01 | Use Python for the game and pytest for tests. | Approved and implemented |
+| AS-02 | Use a CLI; no web framework is needed. | Approved and implemented |
+| AS-03 | Secret range 1–100 with a maximum of 10 valid guesses. | Approved and implemented |
+| AS-04 | Use GitHub Actions and require checks through repository branch protection. | Approved and configured |
+| AS-05 | Preserve genuine prompts/decisions where available, outputs, and PR/check evidence. | Approved; evidence captured, but earlier prompts are not fully archived |
+| AS-06 | Demonstrate a deliberate failure on a separate branch, then repair it without changing tests. | Approved and demonstrated |
 
-## Questions to settle in planning
+## Decisions settled
 
-1. CLI or web interface?
-2. Secret-number range and guess limit?
-3. Agent tooling and how autonomous repair will be demonstrated?
-4. Private or public GitHub repository?
-5. How will merge restrictions be configured and verified for the chosen GitHub account/repository?
+- Interface: Python CLI.
+- Secret range and limit: inclusive 1–100, at most 10 valid guesses.
+- Testing and CI: pytest and GitHub Actions.
+- Delivery: feature branches, pull requests, required `quality` check, and human approval.
+- Repository: public GitHub repository `rathore-design/guessing-game-pipeline-demo`.
+- Main protection: configured and verified; details are in
+  `04-pipeline/branch-protection/branch-protection.md`.
+
+The remaining completion gaps are that neither PR has been merged and complete
+prompt-level evidence for the earlier milestones is not archived in the
+repository.

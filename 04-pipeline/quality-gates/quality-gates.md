@@ -23,6 +23,14 @@ Any failed step fails the `quality` job. No credentials or secrets are required 
 
 GitHub Actions runs checks and reports pass/fail results. A failed test therefore produces a failed `quality` check.
 
-That result alone does not prevent merging. GitHub repository branch protection or a ruleset must separately require the `quality` status check and required human approval for `main`. Those repository rules have not yet been configured.
+That result alone does not prevent merging. Branch protection on `main`
+separately requires the `quality` status check and one human approval, applies
+to administrators, and requires branches to be up to date. Force pushes and
+branch deletion are disabled. GitHub API verification confirmed these active
+settings; see
+`04-pipeline/branch-protection/branch-protection.md`.
 
-Before configuring the rules, verify the exact `quality` check name from an actual pull-request run.
+The deliberate defect caused the PR check to fail (4 failed, 21 passed) and
+GitHub reported the PR blocked. After the logic repair, the required check
+passed with all 25 tests. Current open-PR check results and run evidence are
+recorded in `05-demo/evidence/ci-failure-demonstration.md`.

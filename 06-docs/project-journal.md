@@ -262,6 +262,55 @@ All future implementation work is to use a feature branch, pull request, automat
 - Neither PR has been merged; `main` was not changed.
 - No branch protection was bypassed, and no tests were weakened.
 
+## 2026-12-11: Milestone 9 - Final Verification and Retrospective
+
+### Verification
+
+- Confirmed `main` remains at `f1b309cf9dd24ac65f8482c8ca59d467034636a9`.
+- Confirmed PR #1 (`feature/guessing-game-core`) and PR #2
+  (`fix/ci-failure-demonstration`) are open and unmerged. Both target `main`,
+  require review, and report a blocked merge state.
+- Confirmed active `main` protection through GitHub API: pull request,
+  one approving review, strict up-to-date branch, required `quality` check,
+  administrator enforcement, no force pushes, and no deletion.
+- Confirmed current PR checks pass. PR #1 run #48773563379 and latest PR #2
+  run #48775452750 succeeded; the latter reports 25 passed.
+- Re-ran the local suite: 25 passed. Python compilation and the non-interactive
+  CLI EOF startup check succeeded.
+- Verified zero tracked original screenshot files and zero matching historical
+  screenshot paths in reachable commits. A tracked-file credential-pattern
+  scan found no matches.
+- Reviewed the actual defect run, repair run, captured PR metadata, screenshots,
+  current app/tests, and project planning docs. No original screenshots were
+  modified.
+
+### Documentation prepared
+
+- Added `06-docs/final-requirements-traceability.md` mapping every original
+  requirement and the bonus to evidence and status.
+- Replaced the empty root `README.md` with architecture, setup, run, test, CI,
+  and current delivery instructions.
+- Added `05-demo/demo-walkthrough.md` for a concise evidence-based demo.
+- Added the three-line retrospective in `05-demo/retrospective/retrospective.md`.
+- Updated branch-protection and quality-gate docs to reflect verified active
+  settings; updated the assumptions table to reflect approved decisions and
+  remaining evidence gaps.
+
+### Completion status and boundaries
+
+- REQ-F02 and REQ-E02 remain incomplete until a human reviews and merges the
+  feature PR. Exact prompts from earlier milestones are not fully archived,
+  leaving REQ-E01 evidence partial.
+- Recommended sequence: merge PR #1 first after review and passing checks,
+  preserving ancestry with a merge commit; then refresh PR #2 and decide
+  whether its evidence-only net change should be merged or it should remain
+  unmerged after evidence preservation.
+- No PR was modified, approved, merged, or closed. No branches were deleted,
+  no branch rules were changed, and no application code or tests were changed.
+- At the time this milestone documentation was first prepared, no commit or
+  push had yet been created; delivery-preparation operations are recorded in
+  the later journal entry.
+
 ## 2026-12-11: Milestone 6 - Automated CI Pipeline
 
 ### Test suite publication
