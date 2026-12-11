@@ -255,6 +255,30 @@ All future implementation work is to use a feature branch, pull request, automat
 ### Boundaries
 
 - Branch protection was not configured.
-- The CI commit is local and has not been pushed.
+- The CI commit was later pushed after GitHub CLI authentication was authorized with the `workflow` scope.
 - No pull request was created and no merge occurred.
 - No application source or tests were weakened for a passing result.
+
+### CI publication attempt
+
+- Verified clean local state on `feature/guessing-game-core` at CI commit `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3`.
+- Confirmed no tracked original challenge screenshots and no credential-pattern matches.
+- Attempted to push the CI commit to `origin/feature/guessing-game-core`.
+- GitHub rejected the push because the authenticated OAuth token lacks the `workflow` scope required to create or update `.github/workflows/ci.yml`.
+- Verified the remote feature branch remains at `7eb10836700c3483553b77f57f2160cfdc2dc0c1`, `main` remains at `f1b309cf9dd24ac65f8482c8ca59d467034636a9`, and no Actions run was created.
+- No authentication scope, application code, workflow, branch protection, PR or remote branch was changed by this failed attempt.
+- Push and CI run verification were blocked until GitHub CLI reauthentication with the `workflow` scope.
+
+### Authorized retry and verified CI outcome
+
+- The user authorized adding the `workflow` scope and retrying the previously approved CI commit.
+- Verified the active GitHub CLI token includes `workflow`.
+- Pushed only CI commit `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3` to `origin/feature/guessing-game-core`; the uncommitted journal note was not included in that push.
+- Verified the remote feature branch points to `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3`.
+- GitHub Actions workflow `CI` run ID `48773001180`: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48773001180
+- Event: push to `feature/guessing-game-core`; head SHA: `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3`.
+- Job `quality`: completed successfully. Dependency installation, compilation, pytest and CLI EOF smoke check all succeeded.
+- Pytest result from GitHub Actions logs: `25 passed in 0.04s`.
+- Warning observed: Node.js `DEP0040` deprecation warning for the `punycode` module from action runtime output; it did not fail the job.
+- Verified `main` remains at `f1b309cf9dd24ac65f8482c8ca59d467034636a9`.
+- No PR was created, no merge occurred, and branch protection remains unconfigured.
