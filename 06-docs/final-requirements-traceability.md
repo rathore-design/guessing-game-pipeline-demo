@@ -5,10 +5,10 @@
 and unmerged by instruction. This report does not imply that `main` contains
 the application.
 
-## Verification snapshot
+## Verification snapshot before documentation delivery push
 
-- Current working branch before this report: `fix/ci-failure-demonstration`,
-  head `1866d8718b445891686287a22e1e8329185ba6d2`.
+- Working branch: `fix/ci-failure-demonstration`, head before this delivery
+  push `1866d8718b445891686287a22e1e8329185ba6d2`.
 - Feature branch / PR #1 head: `c64d91907eebbee5769e08659ba69ae9fd5bc0d2`.
 - Demonstration branch / PR #2 head: `1866d8718b445891686287a22e1e8329185ba6d2`.
 - `main`: `f1b309cf9dd24ac65f8482c8ca59d467034636a9`, unchanged.
@@ -94,17 +94,20 @@ this must happen after the final PR commit. Verify the review is recorded,
 `quality` is green, and the branch is up to date before considering merge.
 No reviewer was added or approval requested during this preparation.
 
-## Recommended merge sequence
+## Recommended merge/close sequence
 
 1. Keep both PRs open until a human reviews them. Merge PR #1 first after its
    required approval and fresh passing `quality` check.
 2. Prefer a merge commit for PR #1 so PR #2 retains shared ancestry with the
    feature work. Do not squash/rebase PR #1 if the intention is to evaluate
    PR #2 as a narrow follow-on.
-3. After PR #1 lands, update PR #2 against the new `main`, inspect its
-   resulting diff, and require a fresh `quality` pass and separate human
-   approval. Merge PR #2 only if retaining the failure/repair evidence in
-   `main` is desired and its final tree contains no defective behavior.
-4. Do not bypass branch protection. If PR #2 is not needed in `main`, preserve
-   its evidence and close it unmerged after the human decides; keep the
-   failure/repair PR and Actions records as historical proof.
+3. Keep PR #2 unmerged. Its purpose was to demonstrate a defect and repair, not
+   to deliver product changes. The failure and repair logs, run metadata,
+   screenshots, GitHub Actions history, and PR history are preserved on its
+   remote branch and in GitHub.
+4. After the demonstration evidence is reviewed and PR #1 is merged, recommend
+   closing PR #2 without deleting its branch. If the README/traceability docs
+   now on PR #2 need to land on `main`, submit them later as a clean
+   documentation-only PR from the updated `main` branch.
+5. Do not bypass branch protection or merge PR #2 merely to preserve its
+   evidence.

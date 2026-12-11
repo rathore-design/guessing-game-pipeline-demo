@@ -311,6 +311,40 @@ All future implementation work is to use a feature branch, pull request, automat
   push had yet been created; delivery-preparation operations are recorded in
   the later journal entry.
 
+## 2026-12-11: Final Delivery Preparation
+
+- Reviewed the eight Milestone 9 documentation files before staging. Changes
+  were documentation-only; no application code, tests, CI workflow, or original
+  screenshots were included.
+- A credential-pattern scan of the changed documentation found no matches.
+  The original challenge screenshot directory has zero tracked files and zero
+  paths in reachable Git commits.
+- Committed the documentation on `fix/ci-failure-demonstration` as
+  `871dc2e0b1cc2a7a5c71714fbbb77a2d843b43c7`
+  (`Prepare final delivery documentation`) and pushed it to
+  `origin/fix/ci-failure-demonstration`.
+- Verified the remote demonstration branch points to that commit. Existing
+  genuine failure/repair artifacts remain on the remote branch: failure and
+  repair logs, run/PR/protection metadata, and four GitHub screenshots.
+- Push Actions run #48777025010 passed:
+  https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48777025010
+- PR #2 Actions run #48777033326 passed on the same commit, with 25 tests:
+  https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48777033326
+  A non-blocking Node.js `punycode` deprecation warning appeared in action
+  runtime output.
+- Re-verified PR #1 is open, six commits ahead of `main` and zero behind, with
+  passing `quality` run #48773563379. Its head remains
+  `c64d91907eebbee5769e08659ba69ae9fd5bc0d2`; `main` remains
+  `f1b309cf9dd24ac65f8482c8ca59d467034636a9`.
+- PR #1 author is `rathore-design`. The required approval must be submitted by
+  a different human account with repository write, maintain, or admin access.
+  Reviewer steps are documented in
+  `04-pipeline/branch-protection/branch-protection.md`.
+- Both PRs remain open and unmerged. Recommendation: after PR #1 is reviewed
+  and merged, preserve PR #2's evidence and close PR #2 unmerged without
+  deleting its branch. If the new documentation needs to reach `main`, submit
+  it separately as a clean documentation-only PR.
+
 ## 2026-12-11: Milestone 6 - Automated CI Pipeline
 
 ### Test suite publication
