@@ -152,3 +152,171 @@ All future implementation work is to use a feature branch, pull request, automat
 - No application code or tests were added.
 - No repository branch protection or pipeline was created.
 - Milestone 4 has not begun.
+
+## 2026-12-11: Milestone 4 - Agent-Driven Game Implementation
+
+### Repository operations
+
+- Confirmed the local working tree was clean and synchronized with `origin/main`.
+- Created feature branch `feature/guessing-game-core`.
+- Implemented the game without application tests or CI configuration.
+
+### Files created
+
+- `02-application/src/app/game.py`
+- `02-application/src/app/cli.py`
+- `02-application/src/app/__main__.py`
+
+### Architecture
+
+- `game.py` contains secret generation and pure guess evaluation.
+- `cli.py` contains input parsing and terminal output orchestration.
+- `__main__.py` provides the Python module entry point.
+- Invalid guesses do not consume an attempt.
+
+### Verification completed
+
+- `python3 -m compileall -q src/app` passed.
+- A deterministic CLI test passed for an invalid text guess, an out-of-range guess and a winning guess.
+- A deterministic CLI test passed for all 10 incorrect guesses and the loss outcome.
+- Invalid input was verified not to consume a guess.
+
+### Outstanding verification
+
+- Pytest test-suite implementation and GitHub Actions CI begin in a later milestone.
+
+## 2026-12-11: Milestone 5 - Automated Testing
+
+### Repository operations
+
+- Continued on `feature/guessing-game-core`.
+- Added pytest unit and integration tests.
+- Added pytest to `02-application/requirements.txt`.
+- Documented the isolated test command in `06-docs/setup-guide.md`.
+
+### Test results
+
+- Environment: `.venv` with Python 3.14 and pytest 8.4.2.
+- Command: `PYTHONPATH=src ../.venv/bin/python -m pytest ../03-tests -v`
+- Final result: `25 passed in 0.04s`.
+
+### Coverage
+
+- Secret generation and inclusive boundaries.
+- High, low and correct guesses.
+- Win and loss outcomes.
+- The 10-attempt limit.
+- Non-numeric and out-of-range input.
+- Invalid guesses not consuming attempts.
+- Complete winning and losing CLI flows.
+- Invalid input followed by valid input.
+- EOF exit behavior.
+
+## 2026-12-11: Feature Branch Push
+
+### Operation completed
+
+- Verified the working tree was clean on `feature/guessing-game-core`.
+- Verified the branch differed from `main` only by the game implementation and project journal update.
+- Verified no credential patterns or original challenge screenshots were tracked.
+- Pushed `feature/guessing-game-core` to `origin` using HTTPS.
+- Did not merge into `main`.
+- Did not create a pull request.
+
+### Branch and commit verification
+
+- Remote branch: `origin/feature/guessing-game-core`
+- Implementation commit: `7b2a2611c5f272329538d9efeed426f7b29c3b60`
+
+## 2026-12-11: Milestone 6 - Automated CI Pipeline
+
+### Test suite publication
+
+- Verified clean state on `feature/guessing-game-core`.
+- Verified the branch contained the approved application and test/documentation changes only.
+- Confirmed no tracked original challenge screenshots and no credential-pattern matches.
+- Pushed test commit `7eb10836700c3483553b77f57f2160cfdc2dc0c1` to `origin/feature/guessing-game-core`.
+- Verified the remote branch points to that commit and contains all three unit/integration test modules.
+
+### CI implementation
+
+- Added `.github/workflows/ci.yml`.
+- Configured pull-request runs targeting `main` and push runs for `main`, `feature/**`, `test/**`, `ci/**` and `fix/**`.
+- Added the stable `quality` job to install dependencies, compile Python modules, run pytest and verify non-interactive CLI startup/EOF handling.
+- Updated `04-pipeline/quality-gates/quality-gates.md` and `04-pipeline/branch-protection/branch-protection.md` to distinguish CI status results from repository-enforced merge restrictions.
+
+### Local verification
+
+- `PYTHONPATH=02-application/src .venv/bin/python -m pytest 03-tests -v`: 25 passed.
+- `.venv/bin/python -m compileall -q 02-application/src/app`: passed.
+- `printf '' | PYTHONPATH=02-application/src .venv/bin/python -m app`: CLI started, displayed its prompt and exited cleanly on EOF.
+- `git diff --check`: passed.
+
+### Boundaries
+
+- Branch protection was not configured.
+- The CI commit was later pushed after GitHub CLI authentication was authorized with the `workflow` scope.
+- No pull request was created and no merge occurred.
+- No application source or tests were weakened for a passing result.
+
+### CI publication attempt
+
+- Verified clean local state on `feature/guessing-game-core` at CI commit `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3`.
+- Confirmed no tracked original challenge screenshots and no credential-pattern matches.
+- Attempted to push the CI commit to `origin/feature/guessing-game-core`.
+- GitHub rejected the push because the authenticated OAuth token lacks the `workflow` scope required to create or update `.github/workflows/ci.yml`.
+- Verified the remote feature branch remains at `7eb10836700c3483553b77f57f2160cfdc2dc0c1`, `main` remains at `f1b309cf9dd24ac65f8482c8ca59d467034636a9`, and no Actions run was created.
+- No authentication scope, application code, workflow, branch protection, PR or remote branch was changed by this failed attempt.
+- Push and CI run verification were blocked until GitHub CLI reauthentication with the `workflow` scope.
+
+### Authorized retry and verified CI outcome
+
+- The user authorized adding the `workflow` scope and retrying the previously approved CI commit.
+- Verified the active GitHub CLI token includes `workflow`.
+- Pushed only CI commit `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3` to `origin/feature/guessing-game-core`; the uncommitted journal note was not included in that push.
+- Verified the remote feature branch points to `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3`.
+- GitHub Actions workflow `CI` run ID `48773001180`: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48773001180
+- Event: push to `feature/guessing-game-core`; head SHA: `5b4c8dfad7ce95078b9d4aa69e0eedb57cc7cae3`.
+- Job `quality`: completed successfully. Dependency installation, compilation, pytest and CLI EOF smoke check all succeeded.
+- Pytest result from GitHub Actions logs: `25 passed in 0.04s`.
+- Warning observed: Node.js `DEP0040` deprecation warning for the `punycode` module from action runtime output; it did not fail the job.
+- Verified `main` remains at `f1b309cf9dd24ac65f8482c8ca59d467034636a9`.
+- No PR was created, no merge occurred, and branch protection remains unconfigured.
+
+## 2026-12-11: Milestone 7 - Branch Protection and Pull Request
+
+### Repository preparation
+
+- Verified current branch `feature/guessing-game-core`.
+- Reviewed the pending Milestone 6 outcome entry in this journal.
+- Committed it as `f4e30bb Record verified CI workflow result` and pushed it to the feature branch.
+- Confirmed the feature branch working tree was clean before repository configuration.
+
+### Branch protection
+
+Applied and verified protection on `main`:
+
+- Pull request required before merging.
+- One approving human review required; stale approvals dismissed after new commits.
+- Required status check `quality`, with strict up-to-date branch checks.
+- Rules enforced for administrators.
+- Force pushes and branch deletion disabled.
+
+### Pull request and CI evidence
+
+- PR #1: https://github.com/rathore-design/guessing-game-pipeline-demo/pull/1
+- Source: `feature/guessing-game-core`; target: `main`.
+- PR state: open and unmerged.
+- GitHub review decision: `REVIEW_REQUIRED`.
+- Merge state: `BLOCKED` pending human review.
+- PR-triggered GitHub Actions run #48773449847: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48773449847
+- Workflow `CI`, job `quality`: completed successfully.
+- GitHub test output: `25 passed in 0.07s`.
+- Compilation and non-interactive CLI smoke check also passed.
+- Node.js `DEP0040` `punycode` deprecation warnings appeared in action runtime output; the job succeeded.
+
+### Boundaries
+
+- No application code or tests were modified.
+- No merge was performed and `main` was not changed.
+- No deliberate-failure demonstration was performed.

@@ -25,6 +25,18 @@ For the public repository:
 
 GitHub Actions status checks prove that automation ran. Branch protection or repository rules enforce merge restrictions. The status check and merge rule are separate controls.
 
+## CI status check
+
+The GitHub Actions workflow defines a stable job/check name, `quality`. The workflow runs tests, compilation and a non-interactive CLI startup check. A failed step marks this check as failed.
+
+Branch protection does not come from the workflow YAML. Configure a repository ruleset or branch-protection rule for `main` to require:
+
+- A pull request before merging.
+- Human approval.
+- The `quality` status check.
+
+Verify the exact check name shown by an actual pull-request run before selecting it as a required check. These repository settings have not been configured.
+
 ## Branch naming
 
 - `feature/*`: application and feature development
@@ -36,6 +48,24 @@ GitHub Actions status checks prove that automation ran. Branch protection or rep
 
 `00-requirements/original-brief/` is excluded from Git and must never be published. Extracted Markdown requirements may be committed.
 
-## Configuration status
+## Applied configuration
 
-GitHub repository and ruleset configuration has not been created. It requires explicit remote creation approval and repository administration permissions.
+Protection is active on `main` for repository `rathore-design/guessing-game-pipeline-demo`:
+
+- Require pull requests before merging.
+- Require one approving human review; dismiss stale approvals after new commits.
+- Require the GitHub Actions status check `quality`.
+- Require the branch to be up to date with `main`.
+- Apply rules to administrators (`enforce_admins` enabled).
+- Disable force pushes.
+- Disable branch deletion.
+
+The PR review and `quality` check are separately enforced controls. GitHub API verification confirmed the settings are active.
+
+## Verification evidence
+
+- Pull request #1: https://github.com/rathore-design/guessing-game-pipeline-demo/pull/1
+- PR decision: `REVIEW_REQUIRED`; merge state: `BLOCKED` until review.
+- PR-triggered CI run #48773449847: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48773449847
+- The `quality` job passed; pytest reported 25 passed.
+- No merge was performed.
