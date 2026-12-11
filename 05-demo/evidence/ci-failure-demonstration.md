@@ -45,4 +45,10 @@ The PR-run logs show the comparisons return the opposite hint: a guess of 49 for
 - Local repair test command: `PYTHONPATH=02-application/src .venv/bin/python -m pytest 03-tests -v`
 - Local repair result: **25 passed in 0.03s**.
 - Captured local output: `local-repair-pass.log`.
-- Corrective commit and successful remote rerun: pending.
+- Corrective commit: `ffd52f85db2b723dd6c4fa43d43002dbf1cef28c`.
+- Push-triggered successful run #48774989808: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48774989808
+- PR-triggered successful run #48774999347: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48774999347
+- The `quality` job passed all steps on the corrective commit; GitHub logs report **25 passed in 0.09s**.
+- Captured actual artifacts: `repair-run.json`, `github-actions-repair.log`, `ci-repair-run-48774999347.png`, and `ci-repair-pr-2.png`.
+- The action runtime again emitted a Node.js `DEP0040` `punycode` deprecation warning; it did not fail the check.
+- PR #2 remains open and unmerged. After repair, `quality` is passing; merge remains blocked pending required human approval.
