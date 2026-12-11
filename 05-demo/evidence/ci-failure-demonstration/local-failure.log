@@ -1,0 +1,91 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0 -- <project-root>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <project-root>
+collecting ... collected 25 items
+
+03-tests/integration/test_cli.py::test_complete_winning_game PASSED      [  4%]
+03-tests/integration/test_cli.py::test_complete_losing_game FAILED       [  8%]
+03-tests/integration/test_cli.py::test_invalid_input_followed_by_valid_input PASSED [ 12%]
+03-tests/integration/test_cli.py::test_eof_ends_game_without_crashing PASSED [ 16%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[] PASSED       [ 20%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[abc] PASSED    [ 24%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[12.5] PASSED   [ 28%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[1e2] PASSED    [ 32%]
+03-tests/unit/test_cli.py::test_out_of_range_input[0] PASSED             [ 36%]
+03-tests/unit/test_cli.py::test_out_of_range_input[-1] PASSED            [ 40%]
+03-tests/unit/test_cli.py::test_out_of_range_input[101] PASSED           [ 44%]
+03-tests/unit/test_cli.py::test_out_of_range_input[1000] PASSED          [ 48%]
+03-tests/unit/test_cli.py::test_boundary_and_valid_guesses[1] PASSED     [ 52%]
+03-tests/unit/test_cli.py::test_boundary_and_valid_guesses[50] PASSED    [ 56%]
+03-tests/unit/test_cli.py::test_boundary_and_valid_guesses[100] PASSED   [ 60%]
+03-tests/unit/test_cli.py::test_invalid_guesses_do_not_consume_attempts PASSED [ 64%]
+03-tests/unit/test_cli.py::test_attempt_limit_constant PASSED            [ 68%]
+03-tests/unit/test_game.py::test_generate_secret_uses_inclusive_requested_bounds PASSED [ 72%]
+03-tests/unit/test_game.py::test_correct_guess PASSED                    [ 76%]
+03-tests/unit/test_game.py::test_guess_too_low_returns_higher_hint FAILED [ 80%]
+03-tests/unit/test_game.py::test_guess_too_high_returns_lower_hint FAILED [ 84%]
+03-tests/unit/test_game.py::test_winning_before_attempt_limit PASSED     [ 88%]
+03-tests/unit/test_game.py::test_losing_after_ten_incorrect_guesses FAILED [ 92%]
+03-tests/unit/test_game.py::test_attempt_limit_is_ten PASSED             [ 96%]
+03-tests/unit/test_game.py::test_boundary_values_are_supported PASSED    [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_complete_losing_game ___________________________
+
+    def test_complete_losing_game():
+        output = StringIO()
+
+        result = run_game(
+            output=output,
+            secret_generator=lambda: 50,
+            guesses=["1"] * 10,
+        )
+
+        assert result is False
+        text = output.getvalue()
+>       assert text.count("Higher.") == 10
+E       AssertionError: assert 0 == 10
+E        +  where 0 = <built-in method count of str object at 0x10908e930>('Higher.')
+E        +    where <built-in method count of str object at 0x10908e930> = 'Guess the number between 1 and 100. You have 10 guesses.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nYou lose. The secret number was 50.\n'.count
+
+03-tests/integration/test_cli.py:34: AssertionError
+____________________ test_guess_too_low_returns_higher_hint ____________________
+
+    def test_guess_too_low_returns_higher_hint():
+        result = evaluate_guess(secret=50, guess=49, attempts_used=0)
+
+>       assert result.hint == Hint.HIGHER
+E       AssertionError: assert <Hint.LOWER: 'lower'> == <Hint.HIGHER: 'higher'>
+E        +  where <Hint.LOWER: 'lower'> = GuessResult(hint=<Hint.LOWER: 'lower'>, attempts_used=1, won=False, lost=False).hint
+E        +  and   <Hint.HIGHER: 'higher'> = Hint.HIGHER
+
+03-tests/unit/test_game.py:36: AssertionError
+____________________ test_guess_too_high_returns_lower_hint ____________________
+
+    def test_guess_too_high_returns_lower_hint():
+        result = evaluate_guess(secret=50, guess=51, attempts_used=0)
+
+>       assert result.hint == Hint.LOWER
+E       AssertionError: assert <Hint.HIGHER: 'higher'> == <Hint.LOWER: 'lower'>
+E        +  where <Hint.HIGHER: 'higher'> = GuessResult(hint=<Hint.HIGHER: 'higher'>, attempts_used=1, won=False, lost=False).hint
+E        +  and   <Hint.LOWER: 'lower'> = Hint.LOWER
+
+03-tests/unit/test_game.py:43: AssertionError
+___________________ test_losing_after_ten_incorrect_guesses ____________________
+
+    def test_losing_after_ten_incorrect_guesses():
+        result = evaluate_guess(secret=50, guess=49, attempts_used=9)
+
+>       assert result.hint == Hint.HIGHER
+E       AssertionError: assert <Hint.LOWER: 'lower'> == <Hint.HIGHER: 'higher'>
+E        +  where <Hint.LOWER: 'lower'> = GuessResult(hint=<Hint.LOWER: 'lower'>, attempts_used=10, won=False, lost=True).hint
+E        +  and   <Hint.HIGHER: 'higher'> = Hint.HIGHER
+
+03-tests/unit/test_game.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED 03-tests/integration/test_cli.py::test_complete_losing_game - Assertio...
+FAILED 03-tests/unit/test_game.py::test_guess_too_low_returns_higher_hint - A...
+FAILED 03-tests/unit/test_game.py::test_guess_too_high_returns_lower_hint - A...
+FAILED 03-tests/unit/test_game.py::test_losing_after_ten_incorrect_guesses - ...
+========================= 4 failed, 21 passed in 0.05s =========================
