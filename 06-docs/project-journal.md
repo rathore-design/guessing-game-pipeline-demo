@@ -185,6 +185,33 @@ All future implementation work is to use a feature branch, pull request, automat
 
 - Pytest test-suite implementation and GitHub Actions CI begin in a later milestone.
 
+## 2026-12-11: Milestone 5 - Automated Testing
+
+### Repository operations
+
+- Continued on `feature/guessing-game-core`.
+- Added pytest unit and integration tests.
+- Added pytest to `02-application/requirements.txt`.
+- Documented the isolated test command in `06-docs/setup-guide.md`.
+
+### Test results
+
+- Environment: `.venv` with Python 3.14 and pytest 8.4.2.
+- Command: `PYTHONPATH=src ../.venv/bin/python -m pytest ../03-tests -v`
+- Final result: `25 passed in 0.04s`.
+
+### Coverage
+
+- Secret generation and inclusive boundaries.
+- High, low and correct guesses.
+- Win and loss outcomes.
+- The 10-attempt limit.
+- Non-numeric and out-of-range input.
+- Invalid guesses not consuming attempts.
+- Complete winning and losing CLI flows.
+- Invalid input followed by valid input.
+- EOF exit behavior.
+
 ## 2026-12-11: Feature Branch Push
 
 ### Operation completed
