@@ -1,0 +1,285 @@
+quality	Set up job	﻿2026-12-11T11:33:38.1723432Z Current runner version: '2.338.2'
+quality	Set up job	2026-12-11T11:33:38.1755796Z ##[group]Runner Image Provisioner
+quality	Set up job	2026-12-11T11:33:38.1756689Z Hosted Compute Agent
+quality	Set up job	2026-12-11T11:33:38.1757266Z Version: 20261111.635
+quality	Set up job	2026-12-11T11:33:38.1758056Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+quality	Set up job	2026-12-11T11:33:38.1759050Z Build Date: 2026-11-11T01:49:01Z
+quality	Set up job	2026-12-11T11:33:38.1759998Z Worker ID: {96c929d5-03fc-4fcf-84da-d76932f719ac}
+quality	Set up job	2026-12-11T11:33:38.1760772Z Region: centralus
+quality	Set up job	2026-12-11T11:33:38.1761322Z Cloud: Azure
+quality	Set up job	2026-12-11T11:33:38.1761971Z ##[endgroup]
+quality	Set up job	2026-12-11T11:33:38.1763590Z ##[group]Operating System
+quality	Set up job	2026-12-11T11:33:38.1764326Z Ubuntu
+quality	Set up job	2026-12-11T11:33:38.1764917Z 26.04.1
+quality	Set up job	2026-12-11T11:33:38.1765427Z LTS
+quality	Set up job	2026-12-11T11:33:38.1766028Z ##[endgroup]
+quality	Set up job	2026-12-11T11:33:38.1766583Z ##[group]Runner Image
+quality	Set up job	2026-12-11T11:33:38.1767254Z Image: ubuntu-26.04
+quality	Set up job	2026-12-11T11:33:38.1767846Z Version: 20261129.15.1
+quality	Set up job	2026-12-11T11:33:38.1769230Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+quality	Set up job	2026-12-11T11:33:38.1771108Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+quality	Set up job	2026-12-11T11:33:38.1772144Z ##[endgroup]
+quality	Set up job	2026-12-11T11:33:38.1773250Z ##[group]GITHUB_TOKEN Permissions
+quality	Set up job	2026-12-11T11:33:38.1775311Z Contents: read
+quality	Set up job	2026-12-11T11:33:38.1775971Z Metadata: read
+quality	Set up job	2026-12-11T11:33:38.1776537Z ##[endgroup]
+quality	Set up job	2026-12-11T11:33:38.1778800Z Secret source: Actions
+quality	Set up job	2026-12-11T11:33:38.1780287Z Cache mode: write
+quality	Set up job	2026-12-11T11:33:38.1781171Z Prepare workflow directory
+quality	Set up job	2026-12-11T11:33:38.2208121Z Prepare all required actions
+quality	Set up job	2026-12-11T11:33:38.2318021Z Getting action download info
+quality	Set up job	2026-12-11T11:33:38.5386260Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+quality	Set up job	2026-12-11T11:33:38.6276351Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+quality	Set up job	2026-12-11T11:33:38.7969710Z Complete job name: quality
+quality	Check out repository	﻿2026-12-11T11:33:38.8882758Z ##[group]Run actions/checkout@v4
+quality	Check out repository	2026-12-11T11:33:38.8883798Z with:
+quality	Check out repository	2026-12-11T11:33:38.8884406Z   repository: rathore-design/guessing-game-pipeline-demo
+quality	Check out repository	2026-12-11T11:33:38.8888565Z   token: ***
+quality	Check out repository	2026-12-11T11:33:38.8889233Z   ssh-strict: true
+quality	Check out repository	2026-12-11T11:33:38.8889732Z   ssh-user: git
+quality	Check out repository	2026-12-11T11:33:38.8890224Z   persist-credentials: true
+quality	Check out repository	2026-12-11T11:33:38.8890768Z   clean: true
+quality	Check out repository	2026-12-11T11:33:38.8891259Z   sparse-checkout-cone-mode: true
+quality	Check out repository	2026-12-11T11:33:38.8891832Z   fetch-depth: 1
+quality	Check out repository	2026-12-11T11:33:38.8892321Z   fetch-tags: false
+quality	Check out repository	2026-12-11T11:33:38.8892808Z   show-progress: true
+quality	Check out repository	2026-12-11T11:33:38.8893314Z   lfs: false
+quality	Check out repository	2026-12-11T11:33:38.8893799Z   submodules: false
+quality	Check out repository	2026-12-11T11:33:38.8894297Z   set-safe-directory: true
+quality	Check out repository	2026-12-11T11:33:38.8894850Z   allow-unsafe-pr-checkout: false
+quality	Check out repository	2026-12-11T11:33:38.8895687Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.1562857Z Syncing repository: rathore-design/guessing-game-pipeline-demo
+quality	Check out repository	2026-12-11T11:33:39.1565782Z ##[group]Getting Git version info
+quality	Check out repository	2026-12-11T11:33:39.1567670Z Working directory is '/home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo'
+quality	Check out repository	2026-12-11T11:33:39.1570541Z [command]/usr/bin/git version
+quality	Check out repository	2026-12-11T11:33:39.1573646Z git version 2.56.1
+quality	Check out repository	2026-12-11T11:33:39.1596316Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.1614203Z Temporarily overriding HOME='/home/runner/work/_temp/faa301b1-e4bd-44a1-aa44-79350ffba6f7' before making global git config changes
+quality	Check out repository	2026-12-11T11:33:39.1618109Z Adding repository directory to the temporary git global config as a safe directory
+quality	Check out repository	2026-12-11T11:33:39.1622675Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo
+quality	Check out repository	2026-12-11T11:33:39.1688414Z Deleting the contents of '/home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo'
+quality	Check out repository	2026-12-11T11:33:39.1692013Z ##[group]Initializing the repository
+quality	Check out repository	2026-12-11T11:33:39.1697210Z [command]/usr/bin/git init /home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo
+quality	Check out repository	2026-12-11T11:33:39.1813816Z hint: Using 'master' as the name for the initial branch. This default branch name
+quality	Check out repository	2026-12-11T11:33:39.1816833Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+quality	Check out repository	2026-12-11T11:33:39.1819355Z hint: to use in all of your new repositories, which will suppress this warning,
+quality	Check out repository	2026-12-11T11:33:39.1821229Z hint: call:
+quality	Check out repository	2026-12-11T11:33:39.1822280Z hint:
+quality	Check out repository	2026-12-11T11:33:39.1823489Z hint: 	git config --global init.defaultBranch <name>
+quality	Check out repository	2026-12-11T11:33:39.1824909Z hint:
+quality	Check out repository	2026-12-11T11:33:39.1826303Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+quality	Check out repository	2026-12-11T11:33:39.1829835Z hint: 'development'. The just-created branch can be renamed via this command:
+quality	Check out repository	2026-12-11T11:33:39.1831703Z hint:
+quality	Check out repository	2026-12-11T11:33:39.1832666Z hint: 	git branch -m <name>
+quality	Check out repository	2026-12-11T11:33:39.1833776Z hint:
+quality	Check out repository	2026-12-11T11:33:39.1835210Z hint: Disable this message with "git config set advice.defaultBranchName false"
+quality	Check out repository	2026-12-11T11:33:39.1838140Z Initialized empty Git repository in /home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo/.git/
+quality	Check out repository	2026-12-11T11:33:39.1843227Z [command]/usr/bin/git remote add origin https://github.com/rathore-design/guessing-game-pipeline-demo
+quality	Check out repository	2026-12-11T11:33:39.1941656Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.1960442Z ##[group]Disabling automatic garbage collection
+quality	Check out repository	2026-12-11T11:33:39.1980409Z [command]/usr/bin/git config --local gc.auto 0
+quality	Check out repository	2026-12-11T11:33:39.2016849Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.2019312Z ##[group]Setting up auth
+quality	Check out repository	2026-12-11T11:33:39.2021314Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quality	Check out repository	2026-12-11T11:33:39.2035548Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quality	Check out repository	2026-12-11T11:33:39.2614791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quality	Check out repository	2026-12-11T11:33:39.2670134Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quality	Check out repository	2026-12-11T11:33:39.2982095Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quality	Check out repository	2026-12-11T11:33:39.3020137Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quality	Check out repository	2026-12-11T11:33:39.3301443Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+quality	Check out repository	2026-12-11T11:33:39.3343451Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.3345234Z ##[group]Fetching the repository
+quality	Check out repository	2026-12-11T11:33:39.3356517Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ae70b475d2655ce11527cd862b76f160582808df:refs/remotes/pull/2/merge
+quality	Check out repository	2026-12-11T11:33:39.6246858Z From https://github.com/rathore-design/guessing-game-pipeline-demo
+quality	Check out repository	2026-12-11T11:33:39.6248568Z  * [new ref]         ae70b475d2655ce11527cd862b76f160582808df -> pull/2/merge
+quality	Check out repository	2026-12-11T11:33:39.6253052Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.6254272Z ##[group]Determining the checkout info
+quality	Check out repository	2026-12-11T11:33:39.6255936Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.6262034Z [command]/usr/bin/git sparse-checkout disable
+quality	Check out repository	2026-12-11T11:33:39.6339706Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+quality	Check out repository	2026-12-11T11:33:39.6378272Z ##[group]Checking out the ref
+quality	Check out repository	2026-12-11T11:33:39.6381819Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+quality	Check out repository	2026-12-11T11:33:39.6481677Z Note: switching to 'refs/remotes/pull/2/merge'.
+quality	Check out repository	2026-12-11T11:33:39.6482991Z
+quality	Check out repository	2026-12-11T11:33:39.6484370Z You are in 'detached HEAD' state. You can look around, make experimental
+quality	Check out repository	2026-12-11T11:33:39.6486641Z changes and commit them, and you can discard any commits you make in this
+quality	Check out repository	2026-12-11T11:33:39.6489110Z state without impacting any branches by switching back to a branch.
+quality	Check out repository	2026-12-11T11:33:39.6490386Z
+quality	Check out repository	2026-12-11T11:33:39.6491251Z If you want to create a new branch to retain commits you create, you may
+quality	Check out repository	2026-12-11T11:33:39.6493377Z do so (now or later) by using -c with the switch command. Example:
+quality	Check out repository	2026-12-11T11:33:39.6494488Z
+quality	Check out repository	2026-12-11T11:33:39.6494950Z   git switch -c <new-branch-name>
+quality	Check out repository	2026-12-11T11:33:39.6495706Z
+quality	Check out repository	2026-12-11T11:33:39.6496124Z Or undo this operation with:
+quality	Check out repository	2026-12-11T11:33:39.6496803Z
+quality	Check out repository	2026-12-11T11:33:39.6497203Z   git switch -
+quality	Check out repository	2026-12-11T11:33:39.6497720Z
+quality	Check out repository	2026-12-11T11:33:39.6498651Z Turn off this advice by setting config variable advice.detachedHead to false
+quality	Check out repository	2026-12-11T11:33:39.6500185Z
+quality	Check out repository	2026-12-11T11:33:39.6501811Z HEAD is now at ae70b47 Merge d8b4c0ab12ef009f3d2f7791fc00cf433cacee56 into f1b309cf9dd24ac65f8482c8ca59d467034636a9
+quality	Check out repository	2026-12-11T11:33:39.6506125Z ##[endgroup]
+quality	Check out repository	2026-12-11T11:33:39.6550770Z [command]/usr/bin/git log -1 --format=%H
+quality	Check out repository	2026-12-11T11:33:39.6572200Z ae70b475d2655ce11527cd862b76f160582808df
+quality	Set up Python	﻿2026-12-11T11:33:39.7036043Z ##[group]Run actions/setup-python@v5
+quality	Set up Python	2026-12-11T11:33:39.7038001Z with:
+quality	Set up Python	2026-12-11T11:33:39.7039578Z   python-version: 3.12
+quality	Set up Python	2026-12-11T11:33:39.7041230Z   check-latest: false
+quality	Set up Python	2026-12-11T11:33:39.7055725Z   token: ***
+quality	Set up Python	2026-12-11T11:33:39.7056729Z   update-environment: true
+quality	Set up Python	2026-12-11T11:33:39.7057867Z   allow-prereleases: false
+quality	Set up Python	2026-12-11T11:33:39.7059190Z   freethreaded: false
+quality	Set up Python	2026-12-11T11:33:39.7060167Z ##[endgroup]
+quality	Set up Python	2026-12-11T11:33:39.8462968Z ##[group]Installed versions
+quality	Set up Python	2026-12-11T11:33:39.8613291Z (node:2472) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+quality	Set up Python	2026-12-11T11:33:39.8617238Z Successfully set up CPython (3.12.16)
+quality	Set up Python	2026-12-11T11:33:39.8620225Z ##[endgroup]
+quality	Set up Python	2026-12-11T11:33:39.8643007Z (Use `node --trace-deprecation ...` to show where the warning was created)
+quality	Install dependencies	﻿2026-12-11T11:33:39.8870763Z ##[group]Run python -m pip install -r 02-application/requirements.txt
+quality	Install dependencies	2026-12-11T11:33:39.8872988Z ^[[36;1mpython -m pip install -r 02-application/requirements.txt^[[0m
+quality	Install dependencies	2026-12-11T11:33:39.8923825Z shell: /usr/bin/bash -e {0}
+quality	Install dependencies	2026-12-11T11:33:39.8925015Z env:
+quality	Install dependencies	2026-12-11T11:33:39.8926160Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Install dependencies	2026-12-11T11:33:39.8928076Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+quality	Install dependencies	2026-12-11T11:33:39.8930574Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Install dependencies	2026-12-11T11:33:39.8932689Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Install dependencies	2026-12-11T11:33:39.8934547Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Install dependencies	2026-12-11T11:33:39.8936345Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+quality	Install dependencies	2026-12-11T11:33:39.8938107Z ##[endgroup]
+quality	Install dependencies	2026-12-11T11:33:40.7006657Z Collecting pytest<9.0,>=8.0 (from -r 02-application/requirements.txt (line 1))
+quality	Install dependencies	2026-12-11T11:33:40.7440415Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+quality	Install dependencies	2026-12-11T11:33:40.7687794Z Collecting iniconfig>=1 (from pytest<9.0,>=8.0->-r 02-application/requirements.txt (line 1))
+quality	Install dependencies	2026-12-11T11:33:40.7792258Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+quality	Install dependencies	2026-12-11T11:33:40.8071049Z Collecting packaging>=20 (from pytest<9.0,>=8.0->-r 02-application/requirements.txt (line 1))
+quality	Install dependencies	2026-12-11T11:33:40.8171910Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+quality	Install dependencies	2026-12-11T11:33:40.8420558Z Collecting pluggy<2,>=1.5 (from pytest<9.0,>=8.0->-r 02-application/requirements.txt (line 1))
+quality	Install dependencies	2026-12-11T11:33:40.8521104Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+quality	Install dependencies	2026-12-11T11:33:40.8824629Z Collecting pygments>=2.7.2 (from pytest<9.0,>=8.0->-r 02-application/requirements.txt (line 1))
+quality	Install dependencies	2026-12-11T11:33:40.8926754Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+quality	Install dependencies	2026-12-11T11:33:40.9071803Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+quality	Install dependencies	2026-12-11T11:33:40.9470197Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+quality	Install dependencies	2026-12-11T11:33:40.9589731Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+quality	Install dependencies	2026-12-11T11:33:40.9710941Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+quality	Install dependencies	2026-12-11T11:33:40.9840220Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+quality	Install dependencies	2026-12-11T11:33:41.0057289Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 63.7 MB/s  0:00:00
+quality	Install dependencies	2026-12-11T11:33:41.0773467Z Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+quality	Install dependencies	2026-12-11T11:33:42.2059353Z
+quality	Install dependencies	2026-12-11T11:33:42.2071420Z Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2
+quality	Install dependencies	2026-12-11T11:33:42.2083765Z
+quality	Install dependencies	2026-12-11T11:33:42.2084236Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+quality	Install dependencies	2026-12-11T11:33:42.2085104Z [notice] To update, run: pip install --upgrade pip
+quality	Compile application	﻿2026-12-11T11:33:42.2625828Z ##[group]Run python -m compileall -q 02-application/src/app
+quality	Compile application	2026-12-11T11:33:42.2626346Z ^[[36;1mpython -m compileall -q 02-application/src/app^[[0m
+quality	Compile application	2026-12-11T11:33:42.2662033Z shell: /usr/bin/bash -e {0}
+quality	Compile application	2026-12-11T11:33:42.2662316Z env:
+quality	Compile application	2026-12-11T11:33:42.2662600Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Compile application	2026-12-11T11:33:42.2663057Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+quality	Compile application	2026-12-11T11:33:42.2663534Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Compile application	2026-12-11T11:33:42.2663930Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Compile application	2026-12-11T11:33:42.2664324Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Compile application	2026-12-11T11:33:42.2664717Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+quality	Compile application	2026-12-11T11:33:42.2665090Z ##[endgroup]
+quality	Run unit and integration tests	﻿2026-12-11T11:33:42.3165871Z ##[group]Run python -m pytest 03-tests
+quality	Run unit and integration tests	2026-12-11T11:33:42.3166267Z ^[[36;1mpython -m pytest 03-tests^[[0m
+quality	Run unit and integration tests	2026-12-11T11:33:42.3201335Z shell: /usr/bin/bash -e {0}
+quality	Run unit and integration tests	2026-12-11T11:33:42.3201622Z env:
+quality	Run unit and integration tests	2026-12-11T11:33:42.3201904Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Run unit and integration tests	2026-12-11T11:33:42.3202363Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+quality	Run unit and integration tests	2026-12-11T11:33:42.3202804Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Run unit and integration tests	2026-12-11T11:33:42.3203206Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Run unit and integration tests	2026-12-11T11:33:42.3203626Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+quality	Run unit and integration tests	2026-12-11T11:33:42.3204015Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+quality	Run unit and integration tests	2026-12-11T11:33:42.3204377Z   PYTHONPATH: 02-application/src
+quality	Run unit and integration tests	2026-12-11T11:33:42.3204637Z ##[endgroup]
+quality	Run unit and integration tests	2026-12-11T11:33:42.6047279Z ============================= test session starts ==============================
+quality	Run unit and integration tests	2026-12-11T11:33:42.6048083Z platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+quality	Run unit and integration tests	2026-12-11T11:33:42.6049115Z rootdir: /home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo
+quality	Run unit and integration tests	2026-12-11T11:33:42.6049755Z collected 25 items
+quality	Run unit and integration tests	2026-12-11T11:33:42.6049960Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6236215Z 03-tests/integration/test_cli.py .F..                                    [ 16%]
+quality	Run unit and integration tests	2026-12-11T11:33:42.6326229Z 03-tests/unit/test_cli.py .............                                  [ 68%]
+quality	Run unit and integration tests	2026-12-11T11:33:42.6650275Z 03-tests/unit/test_game.py ..FF.F..                                      [100%]
+quality	Run unit and integration tests	2026-12-11T11:33:42.6651179Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6651510Z =================================== FAILURES ===================================
+quality	Run unit and integration tests	2026-12-11T11:33:42.6652511Z __________________________ test_complete_losing_game ___________________________
+quality	Run unit and integration tests	2026-12-11T11:33:42.6653181Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6653679Z     def test_complete_losing_game():
+quality	Run unit and integration tests	2026-12-11T11:33:42.6654267Z         output = StringIO()
+quality	Run unit and integration tests	2026-12-11T11:33:42.6654757Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6655159Z         result = run_game(
+quality	Run unit and integration tests	2026-12-11T11:33:42.6655640Z             output=output,
+quality	Run unit and integration tests	2026-12-11T11:33:42.6656416Z             secret_generator=lambda: 50,
+quality	Run unit and integration tests	2026-12-11T11:33:42.6657176Z             guesses=["1"] * 10,
+quality	Run unit and integration tests	2026-12-11T11:33:42.6657796Z         )
+quality	Run unit and integration tests	2026-12-11T11:33:42.6658317Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6659029Z         assert result is False
+quality	Run unit and integration tests	2026-12-11T11:33:42.6659731Z         text = output.getvalue()
+quality	Run unit and integration tests	2026-12-11T11:33:42.6660384Z >       assert text.count("Higher.") == 10
+quality	Run unit and integration tests	2026-12-11T11:33:42.6661210Z E       AssertionError: assert 0 == 10
+quality	Run unit and integration tests	2026-12-11T11:33:42.6662126Z E        +  where 0 = <built-in method count of str object at 0x7442b807cb30>('Higher.')
+quality	Run unit and integration tests	2026-12-11T11:33:42.6664776Z E        +    where <built-in method count of str object at 0x7442b807cb30> = 'Guess the number between 1 and 100. You have 10 guesses.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nYou lose. The secret number was 50.\n'.count
+quality	Run unit and integration tests	2026-12-11T11:33:42.6666654Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6667158Z 03-tests/integration/test_cli.py:34: AssertionError
+quality	Run unit and integration tests	2026-12-11T11:33:42.6667974Z ____________________ test_guess_too_low_returns_higher_hint ____________________
+quality	Run unit and integration tests	2026-12-11T11:33:42.6668558Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6668797Z     def test_guess_too_low_returns_higher_hint():
+quality	Run unit and integration tests	2026-12-11T11:33:42.6669757Z         result = evaluate_guess(secret=50, guess=49, attempts_used=0)
+quality	Run unit and integration tests	2026-12-11T11:33:42.6670383Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6670772Z >       assert result.hint == Hint.HIGHER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6671516Z E       AssertionError: assert <Hint.LOWER: 'lower'> == <Hint.HIGHER: 'higher'>
+quality	Run unit and integration tests	2026-12-11T11:33:42.6672730Z E        +  where <Hint.LOWER: 'lower'> = GuessResult(hint=<Hint.LOWER: 'lower'>, attempts_used=1, won=False, lost=False).hint
+quality	Run unit and integration tests	2026-12-11T11:33:42.6673758Z E        +  and   <Hint.HIGHER: 'higher'> = Hint.HIGHER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6674161Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6674445Z 03-tests/unit/test_game.py:36: AssertionError
+quality	Run unit and integration tests	2026-12-11T11:33:42.6675045Z ____________________ test_guess_too_high_returns_lower_hint ____________________
+quality	Run unit and integration tests	2026-12-11T11:33:42.6675664Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6675806Z     def test_guess_too_high_returns_lower_hint():
+quality	Run unit and integration tests	2026-12-11T11:33:42.6676232Z         result = evaluate_guess(secret=50, guess=51, attempts_used=0)
+quality	Run unit and integration tests	2026-12-11T11:33:42.6676613Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6676855Z >       assert result.hint == Hint.LOWER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6677277Z E       AssertionError: assert <Hint.HIGHER: 'higher'> == <Hint.LOWER: 'lower'>
+quality	Run unit and integration tests	2026-12-11T11:33:42.6677957Z E        +  where <Hint.HIGHER: 'higher'> = GuessResult(hint=<Hint.HIGHER: 'higher'>, attempts_used=1, won=False, lost=False).hint
+quality	Run unit and integration tests	2026-12-11T11:33:42.6678554Z E        +  and   <Hint.LOWER: 'lower'> = Hint.LOWER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6678793Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6679467Z 03-tests/unit/test_game.py:43: AssertionError
+quality	Run unit and integration tests	2026-12-11T11:33:42.6679952Z ___________________ test_losing_after_ten_incorrect_guesses ____________________
+quality	Run unit and integration tests	2026-12-11T11:33:42.6680271Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6680408Z     def test_losing_after_ten_incorrect_guesses():
+quality	Run unit and integration tests	2026-12-11T11:33:42.6680833Z         result = evaluate_guess(secret=50, guess=49, attempts_used=9)
+quality	Run unit and integration tests	2026-12-11T11:33:42.6681201Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6681443Z >       assert result.hint == Hint.HIGHER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6681874Z E       AssertionError: assert <Hint.LOWER: 'lower'> == <Hint.HIGHER: 'higher'>
+quality	Run unit and integration tests	2026-12-11T11:33:42.6682548Z E        +  where <Hint.LOWER: 'lower'> = GuessResult(hint=<Hint.LOWER: 'lower'>, attempts_used=10, won=False, lost=True).hint
+quality	Run unit and integration tests	2026-12-11T11:33:42.6683125Z E        +  and   <Hint.HIGHER: 'higher'> = Hint.HIGHER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6683369Z
+quality	Run unit and integration tests	2026-12-11T11:33:42.6683502Z 03-tests/unit/test_game.py:58: AssertionError
+quality	Run unit and integration tests	2026-12-11T11:33:42.6683891Z =========================== short test summary info ============================
+quality	Run unit and integration tests	2026-12-11T11:33:42.6684601Z FAILED 03-tests/integration/test_cli.py::test_complete_losing_game - AssertionError: assert 0 == 10
+quality	Run unit and integration tests	2026-12-11T11:33:42.6685234Z  +  where 0 = <built-in method count of str object at 0x7442b807cb30>('Higher.')
+quality	Run unit and integration tests	2026-12-11T11:33:42.6686340Z  +    where <built-in method count of str object at 0x7442b807cb30> = 'Guess the number between 1 and 100. You have 10 guesses.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nLower.\nYou lose. The secret number was 50.\n'.count
+quality	Run unit and integration tests	2026-12-11T11:33:42.6687731Z FAILED 03-tests/unit/test_game.py::test_guess_too_low_returns_higher_hint - AssertionError: assert <Hint.LOWER: 'lower'> == <Hint.HIGHER: 'higher'>
+quality	Run unit and integration tests	2026-12-11T11:33:42.6688640Z  +  where <Hint.LOWER: 'lower'> = GuessResult(hint=<Hint.LOWER: 'lower'>, attempts_used=1, won=False, lost=False).hint
+quality	Run unit and integration tests	2026-12-11T11:33:42.6689486Z  +  and   <Hint.HIGHER: 'higher'> = Hint.HIGHER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6690422Z FAILED 03-tests/unit/test_game.py::test_guess_too_high_returns_lower_hint - AssertionError: assert <Hint.HIGHER: 'higher'> == <Hint.LOWER: 'lower'>
+quality	Run unit and integration tests	2026-12-11T11:33:42.6691370Z  +  where <Hint.HIGHER: 'higher'> = GuessResult(hint=<Hint.HIGHER: 'higher'>, attempts_used=1, won=False, lost=False).hint
+quality	Run unit and integration tests	2026-12-11T11:33:42.6691953Z  +  and   <Hint.LOWER: 'lower'> = Hint.LOWER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6692700Z FAILED 03-tests/unit/test_game.py::test_losing_after_ten_incorrect_guesses - AssertionError: assert <Hint.LOWER: 'lower'> == <Hint.HIGHER: 'higher'>
+quality	Run unit and integration tests	2026-12-11T11:33:42.6693625Z  +  where <Hint.LOWER: 'lower'> = GuessResult(hint=<Hint.LOWER: 'lower'>, attempts_used=10, won=False, lost=True).hint
+quality	Run unit and integration tests	2026-12-11T11:33:42.6694182Z  +  and   <Hint.HIGHER: 'higher'> = Hint.HIGHER
+quality	Run unit and integration tests	2026-12-11T11:33:42.6694589Z ========================= 4 failed, 21 passed in 0.08s =========================
+quality	Run unit and integration tests	2026-12-11T11:33:42.6881022Z ##[error]Process completed with exit code 1.
+quality	Post Check out repository	﻿2026-12-11T11:33:42.7046981Z Post job cleanup.
+quality	Post Check out repository	2026-12-11T11:33:42.7921172Z [command]/usr/bin/git version
+quality	Post Check out repository	2026-12-11T11:33:42.7968115Z git version 2.56.1
+quality	Post Check out repository	2026-12-11T11:33:42.8008600Z Temporarily overriding HOME='/home/runner/work/_temp/48a0a7ee-8822-45cf-869b-94bd3a999751' before making global git config changes
+quality	Post Check out repository	2026-12-11T11:33:42.8010534Z Adding repository directory to the temporary git global config as a safe directory
+quality	Post Check out repository	2026-12-11T11:33:42.8015056Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/guessing-game-pipeline-demo/guessing-game-pipeline-demo
+quality	Post Check out repository	2026-12-11T11:33:42.8059721Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quality	Post Check out repository	2026-12-11T11:33:42.8101077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quality	Post Check out repository	2026-12-11T11:33:42.8482322Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quality	Post Check out repository	2026-12-11T11:33:42.8505980Z http.https://github.com/.extraheader
+quality	Post Check out repository	2026-12-11T11:33:42.8531356Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+quality	Post Check out repository	2026-12-11T11:33:42.8584498Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quality	Post Check out repository	2026-12-11T11:33:42.8935067Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quality	Post Check out repository	2026-12-11T11:33:42.8957019Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quality	Complete job	﻿2026-12-11T11:33:42.9428194Z Cleaning up orphan processes
+quality	Complete job	2026-12-11T11:33:42.9840423Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
