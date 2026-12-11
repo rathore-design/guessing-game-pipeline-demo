@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0 -- <project-root>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <project-root>
+collecting ... collected 25 items
+
+03-tests/integration/test_cli.py::test_complete_winning_game PASSED      [  4%]
+03-tests/integration/test_cli.py::test_complete_losing_game PASSED       [  8%]
+03-tests/integration/test_cli.py::test_invalid_input_followed_by_valid_input PASSED [ 12%]
+03-tests/integration/test_cli.py::test_eof_ends_game_without_crashing PASSED [ 16%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[] PASSED       [ 20%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[abc] PASSED    [ 24%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[12.5] PASSED   [ 28%]
+03-tests/unit/test_cli.py::test_invalid_non_numeric_input[1e2] PASSED    [ 32%]
+03-tests/unit/test_cli.py::test_out_of_range_input[0] PASSED             [ 36%]
+03-tests/unit/test_cli.py::test_out_of_range_input[-1] PASSED            [ 40%]
+03-tests/unit/test_cli.py::test_out_of_range_input[101] PASSED           [ 44%]
+03-tests/unit/test_cli.py::test_out_of_range_input[1000] PASSED          [ 48%]
+03-tests/unit/test_cli.py::test_boundary_and_valid_guesses[1] PASSED     [ 52%]
+03-tests/unit/test_cli.py::test_boundary_and_valid_guesses[50] PASSED    [ 56%]
+03-tests/unit/test_cli.py::test_boundary_and_valid_guesses[100] PASSED   [ 60%]
+03-tests/unit/test_cli.py::test_invalid_guesses_do_not_consume_attempts PASSED [ 64%]
+03-tests/unit/test_cli.py::test_attempt_limit_constant PASSED            [ 68%]
+03-tests/unit/test_game.py::test_generate_secret_uses_inclusive_requested_bounds PASSED [ 72%]
+03-tests/unit/test_game.py::test_correct_guess PASSED                    [ 76%]
+03-tests/unit/test_game.py::test_guess_too_low_returns_higher_hint PASSED [ 80%]
+03-tests/unit/test_game.py::test_guess_too_high_returns_lower_hint PASSED [ 84%]
+03-tests/unit/test_game.py::test_winning_before_attempt_limit PASSED     [ 88%]
+03-tests/unit/test_game.py::test_losing_after_ten_incorrect_guesses PASSED [ 92%]
+03-tests/unit/test_game.py::test_attempt_limit_is_ten PASSED             [ 96%]
+03-tests/unit/test_game.py::test_boundary_values_are_supported PASSED    [100%]
+
+============================== 25 passed in 0.03s ==============================

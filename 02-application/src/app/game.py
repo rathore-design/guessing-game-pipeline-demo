@@ -37,9 +37,9 @@ def evaluate_guess(secret: int, guess: int, attempts_used: int) -> GuessResult:
     if guess == secret:
         return GuessResult(Hint.CORRECT, next_attempt, True, False)
     if guess < secret:
-        hint = Hint.LOWER
-    else:
         hint = Hint.HIGHER
+    else:
+        hint = Hint.LOWER
 
     return GuessResult(
         hint,

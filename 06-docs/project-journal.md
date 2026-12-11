@@ -228,6 +228,40 @@ All future implementation work is to use a feature branch, pull request, automat
 - Remote branch: `origin/feature/guessing-game-core`
 - Implementation commit: `7b2a2611c5f272329538d9efeed426f7b29c3b60`
 
+## 2026-12-11: Milestone 8 - Deliberate CI Failure and QA/Repair
+
+### Baseline verification
+
+- Confirmed PR #1 remained open and unmerged.
+- Confirmed the feature branch was 6 commits ahead and 0 behind `main`.
+- Confirmed `main` requires `quality` and one human approval, enforces rules for administrators, and disallows force pushes and deletion.
+- Created `fix/ci-failure-demonstration` from the tested feature branch.
+
+### Intentional defect and failure
+
+- QA/Repair Agent decision: reverse the `higher`/`lower` hint mapping in `evaluate_guess`; preserve every existing test.
+- Local test run on defect commit `d8b4c0ab12ef009f3d2f7791fc00cf433cacee56`: 4 failed, 21 passed.
+- Failing existing tests: complete losing-game integration; guess-too-low hint; guess-too-high hint; tenth incorrect guess outcome.
+- Demonstration PR #2: https://github.com/rathore-design/guessing-game-pipeline-demo/pull/2
+- Push CI run #48774155462: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48774155462 — failed.
+- PR CI run #48774193510: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48774193510 — `quality` failed at pytest, 4 failed and 21 passed.
+- GitHub reported PR #2 merge state `BLOCKED`, review decision `REVIEW_REQUIRED`, and no merge.
+- Raw Actions logs, PR/protection JSON and screenshots are stored under `05-demo/evidence/ci-failure-demonstration/` and `05-demo/screenshots/`.
+
+### Agent-driven diagnosis and repair
+
+- The QA/Repair Agent inspected the actual PR-run logs.
+- Root cause: both non-equal comparisons returned the opposite hint; e.g., secret 50 / guess 49 returned `LOWER` instead of `HIGHER`.
+- Correction: restored `HIGHER` for lower guesses and `LOWER` for higher guesses. No test code was changed.
+- Local complete suite after correction: 25 passed in 0.03s.
+- Corrective commit and successful GitHub Actions rerun are pending.
+
+### Boundaries
+
+- PR #1 remains untouched.
+- Neither PR has been merged; `main` was not changed.
+- No branch protection was bypassed, and no tests were weakened.
+
 ## 2026-12-11: Milestone 6 - Automated CI Pipeline
 
 ### Test suite publication
