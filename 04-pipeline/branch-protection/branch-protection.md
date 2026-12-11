@@ -25,6 +25,18 @@ For the public repository:
 
 GitHub Actions status checks prove that automation ran. Branch protection or repository rules enforce merge restrictions. The status check and merge rule are separate controls.
 
+## CI status check
+
+The GitHub Actions workflow defines a stable job/check name, `quality`. The workflow runs tests, compilation and a non-interactive CLI startup check. A failed step marks this check as failed.
+
+Branch protection does not come from the workflow YAML. Configure a repository ruleset or branch-protection rule for `main` to require:
+
+- A pull request before merging.
+- Human approval.
+- The `quality` status check.
+
+Verify the exact check name shown by an actual pull-request run before selecting it as a required check. These repository settings have not been configured.
+
 ## Branch naming
 
 - `feature/*`: application and feature development

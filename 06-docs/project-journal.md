@@ -227,3 +227,34 @@ All future implementation work is to use a feature branch, pull request, automat
 
 - Remote branch: `origin/feature/guessing-game-core`
 - Implementation commit: `7b2a2611c5f272329538d9efeed426f7b29c3b60`
+
+## 2026-12-11: Milestone 6 - Automated CI Pipeline
+
+### Test suite publication
+
+- Verified clean state on `feature/guessing-game-core`.
+- Verified the branch contained the approved application and test/documentation changes only.
+- Confirmed no tracked original challenge screenshots and no credential-pattern matches.
+- Pushed test commit `7eb10836700c3483553b77f57f2160cfdc2dc0c1` to `origin/feature/guessing-game-core`.
+- Verified the remote branch points to that commit and contains all three unit/integration test modules.
+
+### CI implementation
+
+- Added `.github/workflows/ci.yml`.
+- Configured pull-request runs targeting `main` and push runs for `main`, `feature/**`, `test/**`, `ci/**` and `fix/**`.
+- Added the stable `quality` job to install dependencies, compile Python modules, run pytest and verify non-interactive CLI startup/EOF handling.
+- Updated `04-pipeline/quality-gates/quality-gates.md` and `04-pipeline/branch-protection/branch-protection.md` to distinguish CI status results from repository-enforced merge restrictions.
+
+### Local verification
+
+- `PYTHONPATH=02-application/src .venv/bin/python -m pytest 03-tests -v`: 25 passed.
+- `.venv/bin/python -m compileall -q 02-application/src/app`: passed.
+- `printf '' | PYTHONPATH=02-application/src .venv/bin/python -m app`: CLI started, displayed its prompt and exited cleanly on EOF.
+- `git diff --check`: passed.
+
+### Boundaries
+
+- Branch protection was not configured.
+- The CI commit is local and has not been pushed.
+- No pull request was created and no merge occurred.
+- No application source or tests were weakened for a passing result.
