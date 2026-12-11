@@ -1,0 +1,127 @@
+# Project Journal
+
+## 2026-12-11: Milestone 1 - Requirements Validation and Traceability
+
+### Objective
+
+Validate the requirement sources and establish a traceability baseline without implementing the application or pipeline.
+
+### Work completed
+
+- Re-read `00-requirements/extracted-requirements/challenge-requirements.md`; it contains the challenge purpose, mandatory requirements, delivery flow, Definition of Done and evidence plan.
+- Re-read `00-requirements/assumptions/assumptions.md`; it contains proposals and open decisions and is not an original requirement.
+- Preserved all mandatory requirement groups: agentic engineering, automated delivery, guessing game behavior, delivery flow, ground rules and required evidence.
+- Documented the approved assumptions: Python CLI, 1–100 range, 10 attempts, pytest, GitHub Actions and feature-branch delivery.
+- Added measurable acceptance criteria and a requirement-to-evidence traceability matrix in `01-planning/requirements-validation.md`.
+- Updated the product backlog with the completed Milestone 1 scope and pending milestones.
+
+### Boundaries observed
+
+- No application code was generated.
+- No Git or GitHub configuration was changed.
+- No original Markdown requirements or photographs were modified.
+
+### Evidence
+
+- Both source Markdown files contain meaningful content.
+- Milestone 1 traceability is documented in `01-planning/requirements-validation.md`.
+- Milestone 1 completion is documented in `01-planning/backlog/product-backlog.md`.
+
+## 2026-12-11: Milestone 2 - Architecture and Agent Workflow
+
+### Objective
+
+Define the smallest implementation architecture and the logical agent and delivery workflow before any application or pipeline implementation.
+
+### Agent roles performed
+
+- Requirements Agent: validated the requirements and carried forward approved assumptions.
+- Architecture Agent: defined the Python CLI module boundaries and testability approach.
+- Agent Workflow Designer: defined six logical roles, hand-offs and approval checkpoints.
+- Delivery/Planning roles: defined the feature-branch, PR, CI, quality-gate and evidence flow.
+
+### Work completed
+
+- Updated `01-planning/architecture/solution-architecture.md` with CLI modules, separation of concerns, validation rules, testability and execution command.
+- Updated `01-planning/agent-design/agent-workflow.md` with six logical roles, responsibilities, tools, acceptance criteria and human checkpoints.
+- Updated `01-planning/delivery-flow/delivery-flow.md` with the complete delivery sequence and separate CI/rules concepts.
+- Expanded `01-planning/backlog/product-backlog.md` with independently verifiable implementation tasks.
+
+### Architectural decisions
+
+- Python standard-library CLI with pure game logic separated from terminal I/O.
+- `pytest` for unit and integration tests.
+- GitHub Actions for automated checks.
+- No framework, database, container or deployment infrastructure.
+- Secret range 1–100 and 10 allowed guesses.
+- Feature-branch and pull-request delivery with human approval.
+
+### Boundaries observed
+
+- No application source or test code was created.
+- No Git repository or GitHub workflow configuration was changed.
+- No branch protection or pull request was created.
+- No pipeline run or merge evidence was fabricated.
+
+### Evidence
+
+- `01-planning/architecture/solution-architecture.md`
+- `01-planning/agent-design/agent-workflow.md`
+- `01-planning/delivery-flow/delivery-flow.md`
+- `01-planning/backlog/product-backlog.md`
+
+## 2026-12-11: Milestone 3 - Local Repository and Screenshot Protection
+
+### Approved decision
+
+The original engineering challenge screenshots must remain local and must never be published to GitHub.
+
+### Repository decision
+
+- Preserve the screenshot directory at `00-requirements/original-brief/`.
+- Exclude `00-requirements/original-brief/` through `/00-requirements/original-brief/` in `.gitignore`.
+- Do not modify or delete the original photographs.
+- Keep extracted Markdown requirements under `00-requirements/` available for normal version control.
+- Do not publish or push the repository without separate human approval.
+- If screenshots are found in Git history, stop before publication and report the issue.
+
+### Work completed
+
+- Updated `01-planning/backlog/product-backlog.md` with the screenshot publication restriction and stop condition.
+- Preserved the existing `.gitignore` entry for the original brief directory.
+- No original screenshots were modified.
+
+## 2026-12-11: Milestone 3 - Git Repository Preparation
+
+### Repository operations
+
+- Confirmed that Git is not initialized in the project directory.
+- Initialized a local repository with `main` as the default branch.
+- Added a Python-oriented `.gitignore`.
+- Excluded `.DS_Store`, Python caches, virtual environments, test output, build output, local environment files, key files and `00-requirements/original-brief/`.
+- Verified all original JPG screenshots are ignored and none are staged or tracked.
+- Verified extracted Markdown requirements are not ignored.
+- Confirmed no Git remote is configured.
+- Confirmed no commits exist; the initial documentation commit is not yet prepared.
+
+### Security and sensitive-content review
+
+- Original challenge screenshots remain local and must never be published.
+- No credentials or secret-like values were approved for commit.
+- `.env`, private-key and PEM patterns are ignored.
+- The repository was not published.
+
+### Repository visibility
+
+- The requested GitHub repository visibility is **public**.
+- Remote repository creation and push remain pending separate explicit approval.
+
+### Branch strategy
+
+- `main`: protected integration branch.
+- `feature/*`: application and feature development.
+- `test/*`: testing improvements.
+- `ci/*`: CI and pipeline changes.
+- `fix/*`: defect corrections.
+
+All future implementation work is to use a feature branch, pull request, automated checks and human approval before merge.
