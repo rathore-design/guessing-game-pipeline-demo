@@ -48,6 +48,24 @@ Verify the exact check name shown by an actual pull-request run before selecting
 
 `00-requirements/original-brief/` is excluded from Git and must never be published. Extracted Markdown requirements may be committed.
 
-## Configuration status
+## Applied configuration
 
-GitHub repository and ruleset configuration has not been created. It requires explicit remote creation approval and repository administration permissions.
+Protection is active on `main` for repository `rathore-design/guessing-game-pipeline-demo`:
+
+- Require pull requests before merging.
+- Require one approving human review; dismiss stale approvals after new commits.
+- Require the GitHub Actions status check `quality`.
+- Require the branch to be up to date with `main`.
+- Apply rules to administrators (`enforce_admins` enabled).
+- Disable force pushes.
+- Disable branch deletion.
+
+The PR review and `quality` check are separately enforced controls. GitHub API verification confirmed the settings are active.
+
+## Verification evidence
+
+- Pull request #1: https://github.com/rathore-design/guessing-game-pipeline-demo/pull/1
+- PR decision: `REVIEW_REQUIRED`; merge state: `BLOCKED` until review.
+- PR-triggered CI run #48773449847: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48773449847
+- The `quality` job passed; pytest reported 25 passed.
+- No merge was performed.

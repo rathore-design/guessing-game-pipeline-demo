@@ -282,3 +282,41 @@ All future implementation work is to use a feature branch, pull request, automat
 - Warning observed: Node.js `DEP0040` deprecation warning for the `punycode` module from action runtime output; it did not fail the job.
 - Verified `main` remains at `f1b309cf9dd24ac65f8482c8ca59d467034636a9`.
 - No PR was created, no merge occurred, and branch protection remains unconfigured.
+
+## 2026-12-11: Milestone 7 - Branch Protection and Pull Request
+
+### Repository preparation
+
+- Verified current branch `feature/guessing-game-core`.
+- Reviewed the pending Milestone 6 outcome entry in this journal.
+- Committed it as `f4e30bb Record verified CI workflow result` and pushed it to the feature branch.
+- Confirmed the feature branch working tree was clean before repository configuration.
+
+### Branch protection
+
+Applied and verified protection on `main`:
+
+- Pull request required before merging.
+- One approving human review required; stale approvals dismissed after new commits.
+- Required status check `quality`, with strict up-to-date branch checks.
+- Rules enforced for administrators.
+- Force pushes and branch deletion disabled.
+
+### Pull request and CI evidence
+
+- PR #1: https://github.com/rathore-design/guessing-game-pipeline-demo/pull/1
+- Source: `feature/guessing-game-core`; target: `main`.
+- PR state: open and unmerged.
+- GitHub review decision: `REVIEW_REQUIRED`.
+- Merge state: `BLOCKED` pending human review.
+- PR-triggered GitHub Actions run #48773449847: https://github.com/rathore-design/guessing-game-pipeline-demo/actions/runs/48773449847
+- Workflow `CI`, job `quality`: completed successfully.
+- GitHub test output: `25 passed in 0.07s`.
+- Compilation and non-interactive CLI smoke check also passed.
+- Node.js `DEP0040` `punycode` deprecation warnings appeared in action runtime output; the job succeeded.
+
+### Boundaries
+
+- No application code or tests were modified.
+- No merge was performed and `main` was not changed.
+- No deliberate-failure demonstration was performed.
